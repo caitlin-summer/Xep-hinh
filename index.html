@@ -3,21 +3,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vườn Thạch Sao</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Itim&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap">
 <style>
 /* Một sân 8x8 ở giữa, 3 khối chờ bên dưới (dọc) hoặc bên phải (ngang). Một giao diện sáng duy nhất. */
 :root{--bg:#ffe3ea;--cell:#f8e7ea;--card:#fff9ef;--ink:#5a3d56;--pink:#ff93b0;--mint:#a6e3c9;--butter:#ffd76a;--sky:#aed6ff;--lav:#d3bdff;
---font:Itim,ui-rounded,system-ui,sans-serif;color-scheme:light}
+--font:Nunito,ui-rounded,system-ui,sans-serif;color-scheme:light}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:23px/1.3 var(--font);overflow:hidden;
+body{background:var(--bg);color:var(--ink);font:700 22px/1.4 var(--font);overflow:hidden;
 padding-left:max(2px,env(safe-area-inset-left,0px));padding-right:max(2px,env(safe-area-inset-right,0px));box-sizing:border-box}
 #wrap{width:100%;height:100%;position:relative}
 #stage{position:absolute;transform-origin:0 0}
 [hidden]{display:none!important}
 canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #ui{position:absolute;inset:0;background:var(--bg);box-sizing:border-box;padding:20px;display:flex;flex-direction:column;justify-content:safe center;gap:14px;overflow:auto}
-#ui.over{background:rgba(90,61,86,.45)}
-h1,h2,p{margin:0;font-weight:400}
+#ui.over{background:rgba(90,61,86,.45);box-shadow:0 0 0 100vmax rgba(90,61,86,.45)}
+h1,h2,p{margin:0}
+h1,h2{font-weight:800}
 h1{font-size:54px;line-height:1.1}h2{font-size:34px}
 .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -73,7 +74,7 @@ const SHAPE_COUNT=6;
 let COLORS=PALETTES[0],skin=0;
 function setLook(n){const i=Math.max(0,n-1);COLORS=PALETTES[i%PALETTES.length];skin=i%SHAPE_COUNT}
 let R=10;
-const N=8,FONT='Itim,ui-rounded,system-ui,sans-serif';
+const N=8,FONT='Nunito,ui-rounded,system-ui,sans-serif';
 const MODES={classic:'Cổ điển',t30:'30 giây',t45:'45 giây',t60:'1 phút'};
 let orient=store.get('orient','auto'),sound=store.get('sound',true);
 let W,H,L,land=false,scale=1;
@@ -485,7 +486,7 @@ function jelly(c,x,y,s,color,star,shape=skin){
   c.fillStyle=PINK;for(const d of[-1,1]){c.beginPath();c.ellipse(x+s/2+d*s*.19,y+s*.59,s*.05,s*.032,0,0,7);c.fill()}
  }else icon(c,x,y,s,shape);
 }
-function text(t,x,y,size=24,align='center',col=INK){g.fillStyle=col;g.font=size+'px '+FONT;g.textAlign=align;g.textBaseline='middle';g.fillText(t,x,y)}
+function text(t,x,y,size=24,align='center',col=INK){g.fillStyle=col;g.font='700 '+size+'px '+FONT;g.textAlign=align;g.textBaseline='middle';g.fillText(t,x,y)}
 const dots=Array.from({length:24},()=>({x:Math.random(),y:Math.random(),r:1.5+Math.random()*2}));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function drawPiece(p,x,y,c){p.cells.forEach(q=>jelly(g,x+q.x*c,y+q.y*c,c,p.color,q.star))}
@@ -544,7 +545,7 @@ function draw(now){
  }
  if(drag){const d=dragCell(),p=S.tray[drag.i];ghost(p,d.gx,d.gy);drawPiece(p,d.left,d.top,c)}
  particles.forEach(p=>{g.beginPath();g.arc(p.x,p.y,5,0,7);g.fillStyle=p.col;g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke()});
- floats.forEach(f=>{g.font='34px '+FONT;const w=g.measureText(f.text).width+28;rr(g,f.x-w/2,f.y-22,w,44,14,CARD,INK);text(f.text,f.x,f.y+1,34)});
+ floats.forEach(f=>{g.font='700 34px '+FONT;const w=g.measureText(f.text).width+28;rr(g,f.x-w/2,f.y-22,w,44,14,CARD,INK);text(f.text,f.x,f.y+1,34)});
  if(banner){const y=L.by+c*1.5;rr(g,L.bx+c,y-30,c*6,60,16,'#ffd76a',INK);text(banner.text,L.bx+4*c,y+1,40)}
 }
 function update(dt){
